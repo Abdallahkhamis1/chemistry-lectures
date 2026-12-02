@@ -267,6 +267,12 @@
     *{transition:none !important;}
     .card:hover,.card:focus-within{transform:none;}
   }
+
+  .actions{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:auto;}
+  .actions .btn{margin-top:0;}
+  .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--gold);box-shadow:none;}
+  .btn.alt:hover,.btn.alt:focus-visible{background:var(--gold);color:var(--navy);}
+  .btn.soon{background:#EEF0F3;color:#8A96A3;box-shadow:none;pointer-events:none;}
 </style>
 </head>
 <body>
@@ -291,45 +297,25 @@
       <article class="card">
         <span class="badge" aria-hidden="true">١</span>
         <h2>المحاضرة الأولى</h2>
-        <a class="btn" href="https://drive.google.com/file/d/1vSDsDmWyYBdqaA2A1vyNADEyxvJhhT92/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <span>فتح المحاضرة</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 6h9v9"/><path d="M18 6 6 18"/>
-          </svg>
-        </a>
+        <div class="actions"><a class="btn" href="https://drive.google.com/uc?export=download&amp;confirm=t&amp;id=1vSDsDmWyYBdqaA2A1vyNADEyxvJhhT92" rel="noopener noreferrer"><span>تحميل المحاضرة (فيديو)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a><a class="btn alt" href="https://drive.google.com/uc?export=download&amp;confirm=t&amp;id=1TUvx6yMMGP6ASFLKfLTFEKDDGvTn3wiH" rel="noopener noreferrer"><span>تحميل ملف السلايدات PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a></div>
       </article>
 
       <article class="card">
         <span class="badge" aria-hidden="true">٢</span>
         <h2>المحاضرة الثانية</h2>
-        <a class="btn" href="https://drive.google.com/file/d/1-qNZEBpAakHSgQCkAZMVn8-ZhuvGfvSS/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-          <span>فتح المحاضرة</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 6h9v9"/><path d="M18 6 6 18"/>
-          </svg>
-        </a>
+        <div class="actions"><a class="btn" href="https://drive.google.com/uc?export=download&amp;confirm=t&amp;id=1-qNZEBpAakHSgQCkAZMVn8-ZhuvGfvSS" rel="noopener noreferrer"><span>تحميل المحاضرة (فيديو)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a><a class="btn alt" href="https://drive.google.com/uc?export=download&amp;confirm=t&amp;id=1gZdp6emSbLLmrzei9oC54Ufr0Q4NkoPt" rel="noopener noreferrer"><span>تحميل ملف السلايدات PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a></div>
       </article>
 
       <article class="card">
         <span class="badge" aria-hidden="true">٣</span>
         <h2>المحاضرة الثالثة</h2>
-        <a class="btn" href="https://drive.google.com/file/d/1ntCrGFOgW2CAY6WHBYzlDWuQLHLz-L4p/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-          <span>فتح المحاضرة</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 6h9v9"/><path d="M18 6 6 18"/>
-          </svg>
-        </a>
+        <div class="actions"><a class="btn" href="https://drive.google.com/uc?export=download&amp;confirm=t&amp;id=1ntCrGFOgW2CAY6WHBYzlDWuQLHLz-L4p" rel="noopener noreferrer"><span>تحميل المحاضرة (فيديو)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a><a class="btn alt" href="https://drive.google.com/uc?export=download&amp;confirm=t&amp;id=1PJAxC-BEiU11Ls2LVw5baaO7oR9urvHV" rel="noopener noreferrer"><span>تحميل ملف السلايدات PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a></div>
       </article>
 
       <article class="card">
         <span class="badge" aria-hidden="true">٤</span>
         <h2>المحاضرة الرابعة</h2>
-        <a class="btn" href="https://alexuuni.sharepoint.com/sites/msteams_8f540d/_layouts/15/stream.aspx?id=%2Fsites%2Fmsteams%5F8f540d%2FShared%20Documents%2F%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9%20%D9%88%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%2FRecordings%2F%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D8%B6%D8%B1%D8%A9%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B9%D8%A9%20%D9%88%20%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%2D20261120%5F201520%2DMeeting%20Recording%2Emp4&nav=eyJwbGF5YmFja09wdGlvbnMiOnsic3RhcnRUaW1lSW5TZWNvbmRzIjo1MDUyLjk5NDc4fX0%3D&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ec6eefbb5%2D2949%2D45da%2Da0dd%2D18583f7009a7&share=cQqEa44D1a%2DFS6zcBjm%5F74nyEgUBuyyxq5wz3o5paQRBV3%5Fp%2Dg" target="_blank" rel="noopener noreferrer">
-          <span>فتح المحاضرة</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 6h9v9"/><path d="M18 6 6 18"/>
-          </svg>
-        </a>
+        <div class="actions"><a class="btn soon" href="#"><span>تحميل المحاضرة (قريبا)</span></a><a class="btn soon" href="#"><span>تحميل ملف السلايدات PDF (قريبا)</span></a></div>
       </article>
 
     </main>
