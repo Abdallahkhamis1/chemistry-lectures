@@ -273,6 +273,18 @@
   .btn.alt{background:#fff;color:var(--navy);border:1.5px solid var(--gold);box-shadow:none;}
   .btn.alt:hover,.btn.alt:focus-visible{background:var(--gold);color:var(--navy);}
   .btn.soon{background:#EEF0F3;color:#8A96A3;box-shadow:none;pointer-events:none;}
+
+  .player{margin-top:clamp(20px,3.4vw,28px);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:clamp(14px,3vw,22px);box-shadow:var(--shadow-1),var(--shadow-2);}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;}
+  .tab{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;font:600 .95rem Cairo,sans-serif;cursor:pointer;}
+  .tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .player h3{margin:0 0 10px;font-size:1.1rem;color:var(--navy);}
+  video{width:100%;aspect-ratio:16/9;background:#0e1a2b;border-radius:12px;display:block;}
+  .player .actions{margin-top:14px;}
+  button.btn{border:0;cursor:pointer;}
+  button.btn.watch svg{width:17px;height:17px;}
+  .grid-title{margin:26px 0 0;font-size:1rem;color:var(--muted);font-weight:600;}
+  @media (min-width:700px){.player .actions{flex-direction:row}}
 </style>
 </head>
 <body>
@@ -288,37 +300,78 @@
         </div>
         <h1>موضوعات مختارة في الكيمياء</h1>
         <div class="credit">إعداد: عبدالله خميس</div>
-        <p class="welcome">بوابة الوصول السريع إلى محاضرات المادة، مخصصة لطلاب قسم اللغة العربية. اختر المحاضرة من البطاقات أدناه.</p>
+        <p class="welcome">بوابة الوصول السريع إلى محاضرات المادة، مخصصة لطلاب قسم اللغة العربية. اختر المحاضرة وشاهدها هنا، أو حمّلها مع ملف الشرح.</p>
       </div>
     </header>
 
-    <main class="grid">
-
-      <article class="card">
+    <main>
+    <section class="player" aria-label="مشغل المحاضرات">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-i="0" aria-selected="true">١</button><button class="tab" role="tab" data-i="1" aria-selected="false">٢</button><button class="tab" role="tab" data-i="2" aria-selected="false">٣</button><button class="tab" role="tab" data-i="3" aria-selected="false">٤</button>
+      </div>
+      <h3 id="ptitle">المحاضرة الأولى</h3>
+      <video id="v" controls playsinline preload="none"></video>
+      <div class="actions">
+        <a class="btn alt" id="dlv" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture1.mp4" rel="noopener noreferrer"><span>تحميل الفيديو</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+        <a class="btn" id="dlp" href="https://drive.usercontent.google.com/download?id=1TUvx6yMMGP6ASFLKfLTFEKDDGvTn3wiH&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>ملف الشرح PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+      </div>
+    </section>
+    <p class="grid-title">كل المحاضرات</p>
+    <div class="grid" style="margin-top:12px">
+      <article class="card" id="c0">
         <span class="badge" aria-hidden="true">١</span>
         <h2>المحاضرة الأولى</h2>
-        <div class="actions"><a class="btn" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture1.mp4" rel="noopener noreferrer"><span>تحميل المحاضرة (فيديو)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a><a class="btn alt" href="https://drive.usercontent.google.com/download?id=1TUvx6yMMGP6ASFLKfLTFEKDDGvTn3wiH&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>تحميل ملف السلايدات PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a></div>
+        <div class="actions">
+          <button class="btn watch" data-i="0" type="button"><span>مشاهدة</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <a class="btn alt" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture1.mp4" rel="noopener noreferrer"><span>تحميل الفيديو</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+          <a class="btn alt" href="https://drive.usercontent.google.com/download?id=1TUvx6yMMGP6ASFLKfLTFEKDDGvTn3wiH&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>ملف الشرح PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+        </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="c1">
         <span class="badge" aria-hidden="true">٢</span>
         <h2>المحاضرة الثانية</h2>
-        <div class="actions"><a class="btn" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture2.mp4" rel="noopener noreferrer"><span>تحميل المحاضرة (فيديو)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a><a class="btn alt" href="https://drive.usercontent.google.com/download?id=1gZdp6emSbLLmrzei9oC54Ufr0Q4NkoPt&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>تحميل ملف السلايدات PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a></div>
+        <div class="actions">
+          <button class="btn watch" data-i="1" type="button"><span>مشاهدة</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <a class="btn alt" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture2.mp4" rel="noopener noreferrer"><span>تحميل الفيديو</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+          <a class="btn alt" href="https://drive.usercontent.google.com/download?id=1gZdp6emSbLLmrzei9oC54Ufr0Q4NkoPt&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>ملف الشرح PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+        </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="c2">
         <span class="badge" aria-hidden="true">٣</span>
         <h2>المحاضرة الثالثة</h2>
-        <div class="actions"><a class="btn" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture3.mp4" rel="noopener noreferrer"><span>تحميل المحاضرة (فيديو)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a><a class="btn alt" href="https://drive.usercontent.google.com/download?id=1PJAxC-BEiU11Ls2LVw5baaO7oR9urvHV&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>تحميل ملف السلايدات PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a></div>
+        <div class="actions">
+          <button class="btn watch" data-i="2" type="button"><span>مشاهدة</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <a class="btn alt" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture3.mp4" rel="noopener noreferrer"><span>تحميل الفيديو</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+          <a class="btn alt" href="https://drive.usercontent.google.com/download?id=1PJAxC-BEiU11Ls2LVw5baaO7oR9urvHV&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>ملف الشرح PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+        </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="c3">
         <span class="badge" aria-hidden="true">٤</span>
         <h2>المحاضرة الرابعة</h2>
-        <div class="actions"><a class="btn" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture4.mp4" rel="noopener noreferrer"><span>تحميل المحاضرة (فيديو)</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a><a class="btn alt" href="https://drive.usercontent.google.com/download?id=1U3MHcSYeyS9rrDripamj-i9ANC9s5lMz&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>تحميل ملف السلايدات PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a></div>
+        <div class="actions">
+          <button class="btn watch" data-i="3" type="button"><span>مشاهدة</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <a class="btn alt" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture4.mp4" rel="noopener noreferrer"><span>تحميل الفيديو</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+          <a class="btn alt" href="https://drive.usercontent.google.com/download?id=1U3MHcSYeyS9rrDripamj-i9ANC9s5lMz&amp;export=download&amp;confirm=t" rel="noopener noreferrer"><span>ملف الشرح PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+        </div>
       </article>
-
+    </div>
     </main>
+<script>
+const V=['https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture1.mp4', 'https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture2.mp4', 'https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture3.mp4', 'https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture4.mp4'],P=['https://drive.usercontent.google.com/download?id=1TUvx6yMMGP6ASFLKfLTFEKDDGvTn3wiH&amp;export=download&amp;confirm=t', 'https://drive.usercontent.google.com/download?id=1gZdp6emSbLLmrzei9oC54Ufr0Q4NkoPt&amp;export=download&amp;confirm=t', 'https://drive.usercontent.google.com/download?id=1PJAxC-BEiU11Ls2LVw5baaO7oR9urvHV&amp;export=download&amp;confirm=t', 'https://drive.usercontent.google.com/download?id=1U3MHcSYeyS9rrDripamj-i9ANC9s5lMz&amp;export=download&amp;confirm=t'],N=['المحاضرة الأولى', 'المحاضرة الثانية', 'المحاضرة الثالثة', 'المحاضرة الرابعة'];
+const v=document.getElementById('v');
+function sel(i,play){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.i==i));
+  document.getElementById('ptitle').textContent=N[i];
+  document.getElementById('dlv').href=V[i];document.getElementById('dlp').href=P[i];
+  v.pause();v.removeAttribute('src');v.load();
+  if(play){v.src=V[i];v.play().catch(()=>{});document.querySelector('.player').scrollIntoView({behavior:'smooth'});}
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>sel(+t.dataset.i,true));
+document.querySelectorAll('.watch').forEach(b=>b.onclick=()=>sel(+b.dataset.i,true));
+</script>
 
     <footer class="site-footer">
       <span class="label">إعداد:</span>
@@ -326,5 +379,6 @@
     </footer>
 
   </div>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "569cccd1f6ee49979af8cf3984f0b5dd"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
