@@ -275,7 +275,9 @@
   .btn.soon{background:#EEF0F3;color:#8A96A3;box-shadow:none;pointer-events:none;}
 
   .player{margin-top:clamp(20px,3.4vw,28px);background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:clamp(14px,3vw,22px);box-shadow:var(--shadow-1),var(--shadow-2);}
-  .tabs{display:flex;gap:8px;margin-bottom:14px;}
+  .tabs{display:flex;gap:8px;}
+  .tabsbar{margin-bottom:clamp(14px,3vw,20px);}
+  .player[hidden]{display:none;}
   .tab{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;font:600 .95rem Cairo,sans-serif;cursor:pointer;}
   .tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy);}
   .player h3{margin:0 0 10px;font-size:1.1rem;color:var(--navy);}
@@ -289,6 +291,12 @@
 </head>
 <body>
   <div class="page">
+
+    <nav class="tabsbar" aria-label="اختيار المحاضرة">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" data-i="0" aria-selected="false">١</button><button class="tab" role="tab" data-i="1" aria-selected="false">٢</button><button class="tab" role="tab" data-i="2" aria-selected="false">٣</button><button class="tab" role="tab" data-i="3" aria-selected="false">٤</button>
+      </div>
+    </nav>
 
     <header class="hero">
       <div class="hero-inner">
@@ -305,11 +313,8 @@
     </header>
 
     <main>
-    <section class="player" aria-label="مشغل المحاضرات">
-      <div class="tabs" role="tablist">
-        <button class="tab" role="tab" data-i="0" aria-selected="true">١</button><button class="tab" role="tab" data-i="1" aria-selected="false">٢</button><button class="tab" role="tab" data-i="2" aria-selected="false">٣</button><button class="tab" role="tab" data-i="3" aria-selected="false">٤</button>
-      </div>
-      <h3 id="ptitle">المحاضرة الأولى</h3>
+    <section class="player" id="player" aria-label="مشغل المحاضرات" hidden>
+      <h3 id="ptitle"></h3>
       <video id="v" controls playsinline preload="none"></video>
       <div class="actions">
         <a class="btn alt" id="dlv" href="https://github.com/abdallahkhamis1/chemistry-lectures/releases/download/v1.0/lecture1.mp4" rel="noopener noreferrer"><span>تحميل الفيديو</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
@@ -366,6 +371,7 @@ function sel(i,play){
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.i==i));
   document.getElementById('ptitle').textContent=N[i];
   document.getElementById('dlv').href=V[i];document.getElementById('dlp').href=P[i];
+  document.getElementById('player').hidden=false;
   v.pause();v.removeAttribute('src');v.load();
   if(play){v.src=V[i];v.play().catch(()=>{});document.querySelector('.player').scrollIntoView({behavior:'smooth'});}
 }
