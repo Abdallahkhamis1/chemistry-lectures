@@ -1,0 +1,65 @@
+name: Update stats
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Cloudflare Web Analytics
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, datetime, urllib.request
+          T = os.environ["CF_API_TOKEN"]
+          A = "cde110be53192edf63053e8a216ef442"
+          URL = "https://api.cloudflare.com/client/v4/graphql"
+          Q = """query($a:String!,$s:Time!,$e:Time!){viewer{accounts(filter:{accountTag:$a}){
+          total:rumPageloadEventsAdaptiveGroups(filter:{datetime_geq:$s,datetime_leq:$e},limit:1){count sum{visits}}
+          pages:rumPageloadEventsAdaptiveGroups(filter:{datetime_geq:$s,datetime_leq:$e},limit:10,orderBy:[count_DESC]){count sum{visits} dimensions{requestPath}}
+          refs:rumPageloadEventsAdaptiveGroups(filter:{datetime_geq:$s,datetime_leq:$e},limit:10,orderBy:[count_DESC]){count sum{visits} dimensions{refererHost}}
+          countries:rumPageloadEventsAdaptiveGroups(filter:{datetime_geq:$s,datetime_leq:$e},limit:10,orderBy:[count_DESC]){count sum{visits} dimensions{countryName}}
+          days:rumPageloadEventsAdaptiveGroups(filter:{datetime_geq:$s,datetime_leq:$e},limit:10,orderBy:[date_ASC]){count sum{visits} dimensions{date}}
+          }}}"""
+          def run(s, e):
+              body = json.dumps({"query": Q, "variables": {"a": A, "s": s, "e": e}}).encode()
+              r = urllib.request.Request(URL, data=body, headers={"Authorization": "Bearer " + T, "Content-Type": "application/json"})
+              d = json.load(urllib.request.urlopen(r, timeout=60))
+              if d.get("errors"):
+                  raise SystemExit("API error: " + json.dumps(d["errors"])[:300])
+              a = d["data"]["viewer"]["accounts"][0]
+              t = (a["total"] or [{"count": 0, "sum": {"visits": 0}}])[0]
+              row = lambda g, k: [{"name": x["dimensions"][k] or "", "views": x["count"], "visits": x["sum"]["visits"]} for x in g]
+              return {"views": t["count"], "visits": t["sum"]["visits"],
+                      "pages": row(a["pages"], "requestPath"), "referrers": row(a["refs"], "refererHost"),
+                      "countries": row(a["countries"], "countryName"), "days": row(a["days"], "date")}
+          now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+          f = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
+          out = {"h24": run(f(now - datetime.timedelta(hours=24)), f(now)),
+                 "d7": run(f(now - datetime.timedelta(days=7)), f(now))}
+          path = "stats-data.json"
+          old = None
+          if os.path.exists(path):
+              old = json.load(open(path))
+              old.pop("updated", None)
+          if old != out:
+              out["updated"] = f(now)
+              json.dump(out, open(path, "w"), ensure_ascii=False, indent=1)
+              print("updated")
+          else:
+              print("no change")
+          PY
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain stats-data.json)" ]; then
+            git config user.name "stats-bot"
+            git config user.email "stats-bot@users.noreply.github.com"
+            git add stats-data.json
+            git commit -m "Update stats data"
+            git push
+          fi
