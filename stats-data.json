@@ -1,43 +1,43 @@
 {
  "h24": {
-  "views": 20,
-  "visits": 20,
+  "views": 23,
+  "visits": 23,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 20,
-    "visits": 20
+    "views": 23,
+    "visits": 23
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 17,
-    "visits": 17
+    "views": 18,
+    "visits": 18
    },
    {
     "name": "www.bing.com",
-    "views": 3,
-    "visits": 3
+    "views": 5,
+    "visits": 5
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 20,
-    "visits": 20
+    "views": 23,
+    "visits": 23
    }
   ],
   "days": [
    {
     "name": "2026-12-03",
-    "views": 20,
-    "visits": 20
+    "views": 23,
+    "visits": 23
    }
   ],
   "lectures": {
    "1": {
-    "plays": 0,
+    "plays": 1,
     "dlv": 0,
     "dlv_clicks": 0,
     "pdf": 0
@@ -63,44 +63,44 @@
   }
  },
  "d7": {
-  "views": 20,
-  "visits": 20,
+  "views": 23,
+  "visits": 23,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 20,
-    "visits": 20
+    "views": 23,
+    "visits": 23
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 17,
-    "visits": 17
+    "views": 18,
+    "visits": 18
    },
    {
     "name": "www.bing.com",
-    "views": 3,
-    "visits": 3
+    "views": 5,
+    "visits": 5
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 20,
-    "visits": 20
+    "views": 23,
+    "visits": 23
    }
   ],
   "days": [
    {
     "name": "2026-12-03",
-    "views": 20,
-    "visits": 20
+    "views": 23,
+    "visits": 23
    }
   ],
   "lectures": {
    "1": {
-    "plays": 0,
+    "plays": 1,
     "dlv": 0,
     "dlv_clicks": 0,
     "pdf": 0
@@ -145,5 +145,5 @@
    ]
   ]
  },
- "updated": "2026-12-03T09:34:17Z"
+ "updated": "2026-12-03T09:38:43Z"
 }
