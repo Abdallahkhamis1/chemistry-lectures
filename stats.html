@@ -37,6 +37,7 @@ h2{margin:0 0 10px;font-size:1.05rem;color:var(--navy);font-weight:700}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--muted)}
 .bar i{display:block;width:100%;background:var(--navy);border-radius:6px 6px 0 0;min-height:2px}
 .bar span{margin-top:4px;direction:ltr}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:9px 6px;text-align:center;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600;font-size:.82rem}td:first-child,th:first-child{text-align:right}td b{color:var(--navy)}tr:last-child td{border-bottom:0}.tw{overflow-x:auto}
 .note{margin-top:18px;color:var(--muted);font-weight:300;font-size:.82rem;text-align:center}
 </style>
 </head>
@@ -54,6 +55,7 @@ h2{margin:0 0 10px;font-size:1.05rem;color:var(--navy);font-weight:700}
     <div class="card"><div class="kpi-n" id="visits">–</div><div class="kpi-l">زيارات</div></div>
     <div class="card"><div class="kpi-n" id="views">–</div><div class="kpi-l">مشاهدات الصفحة</div></div>
   </div>
+  <div class="card" style="margin-top:14px"><h2>كل محاضرة</h2><div class="tw"><table><thead><tr><th>المحاضرة</th><th>تشغيل</th><th>تحميل الفيديو</th><th>تحميل PDF</th><th>إجمالي تحميل الفيديو</th></tr></thead><tbody id="lec"></tbody></table></div><p class="note" style="margin-top:10px;text-align:right">التشغيل وتحميل PDF من نقرات الطلاب على الصفحة. تحميل الفيديو من أرقام GitHub (يُحسب من بداية التتبع).</p></div>
   <div class="card" style="margin-top:14px"><h2>الزيارات يوميًا</h2><div class="bars" id="days"></div></div>
   <div class="grid">
     <div class="card"><h2>أكثر الصفحات</h2><div id="pages"></div></div>
@@ -78,6 +80,8 @@ function render(){
   rows($('pages'),d.pages,function(n){return n||'/'});
   rows($('refs'),d.referrers,function(n){return n||'دخول مباشر'});
   rows($('countries'),d.countries,function(n){return n?country(n):'غير معروف'});
+  var L=d.lectures,T=['الأولى','الثانية','الثالثة','الرابعة'];
+  $('lec').innerHTML=L?[1,2,3,4].map(function(i){var x=L[i]||{};return '<tr><td>المحاضرة '+T[i-1]+'</td><td><b>'+nf.format(x.plays||0)+'</b></td><td><b>'+nf.format(x.dlv||0)+'</b></td><td><b>'+nf.format(x.pdf||0)+'</b></td><td>'+nf.format(((D.dl||{}).total||{})[i]||0)+'</td></tr>'}).join(''):'';
   var days=d.days||[],max=Math.max.apply(null,days.map(function(x){return x.visits}).concat([1]));
   $('days').innerHTML=days.length?days.map(function(x){return '<div class="bar"><b>'+nf.format(x.visits)+'</b><i style="height:'+Math.round(x.visits/max*80)+'%"></i><span>'+esc(x.name.slice(5))+'</span></div>'}).join(''):'<div class="empty">لا توجد بيانات بعد</div>'
 }
