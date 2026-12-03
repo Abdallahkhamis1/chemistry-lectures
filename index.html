@@ -380,7 +380,7 @@ document.querySelectorAll('.watch').forEach(b=>b.onclick=()=>sel(+b.dataset.i,tr
 
 var ev=function(k){var f=document.createElement('iframe');f.src='ev-'+k+'.html';f.hidden=true;f.tabIndex=-1;f.setAttribute('aria-hidden','true');f.style.display='none';document.body.appendChild(f);setTimeout(function(){f.remove()},8000)};
 var lastP='';
-v.addEventListener('play',function(){var m=(v.currentSrc||v.src).match(/lecture(\d)\.mp4/);if(m&&lastP!==m[1]){lastP=m[1];ev('p'+m[1])}});
+v.addEventListener('playing',function(){var m=(v.currentSrc||v.src).match(/lecture(\d)\.mp4/);if(m&&lastP!==m[1]){lastP=m[1];ev('p'+m[1])}});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||!a.href)return;var h=a.href,m=h.match(/lecture(\d)\.mp4/);if(m)return;var q=h.match(/[?&]id=([^&]+)/);if(q)for(var i=0;i<P.length;i++)if(P[i].indexOf(q[1])>-1){ev('f'+(i+1));break}});
 </script>
 
