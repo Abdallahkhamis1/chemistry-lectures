@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>إحصائيات الزيارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B365D;--gold:#C59B27;--gold-light:#E3C36B;--cream:#FDFBF7;--bg:#F8F9FA;--ink:#22303F;--muted:#5C6B7A;--card:#fff;--line:#E7E9EC;--s:0 1px 2px rgba(27,54,93,.05),0 4px 10px rgba(27,54,93,.06)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.page{max-width:880px;margin:0 auto;padding:clamp(18px,4vw,40px) clamp(14px,4vw,24px) 48px}
+.hero{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--s),0 18px 40px rgba(27,54,93,.09);padding:clamp(22px,4vw,34px);text-align:center}
+.hero::after{content:"";position:absolute;top:0;right:0;left:0;height:4px;background:linear-gradient(90deg,var(--navy) 0%,var(--navy) 42%,var(--gold) 42%,var(--gold) 100%)}
+h1{font-family:"Amiri",serif;color:var(--navy);font-size:clamp(1.6rem,5vw,2.3rem);margin:0 0 6px}
+.upd{color:var(--muted);font-weight:300;font-size:.9rem;margin:0}
+.tabs{display:flex;gap:8px;margin:22px 0 0}
+.tab{flex:1;min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;font:600 .95rem Cairo,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:16px;padding:18px 20px;box-shadow:var(--s)}
+.kpis .card:nth-child(even){border-top-color:var(--navy)}
+.kpi-n{font-family:"Amiri",serif;font-weight:700;font-size:2.4rem;line-height:1.2;color:var(--navy)}
+.kpi-l{color:var(--muted);font-weight:300;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+h2{margin:0 0 10px;font-size:1.05rem;color:var(--navy);font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.row:last-child{border-bottom:0}
+.row .n{direction:ltr;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.row b{color:var(--navy);flex:0 0 auto}
+.empty{color:var(--muted);font-weight:300}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:6px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:.75rem;color:var(--muted)}
+.bar i{display:block;width:100%;background:var(--navy);border-radius:6px 6px 0 0;min-height:2px}
+.bar span{margin-top:4px;direction:ltr}
+.note{margin-top:18px;color:var(--muted);font-weight:300;font-size:.82rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <h1>إحصائيات الزيارات</h1>
+    <p class="upd" id="upd">جارٍ التحميل…</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-k="h24" aria-selected="true">آخر ٢٤ ساعة</button>
+      <button class="tab" role="tab" data-k="d7" aria-selected="false">آخر ٧ أيام</button>
+    </div>
+  </header>
+  <div class="kpis">
+    <div class="card"><div class="kpi-n" id="visits">–</div><div class="kpi-l">زيارات</div></div>
+    <div class="card"><div class="kpi-n" id="views">–</div><div class="kpi-l">مشاهدات الصفحة</div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h2>الزيارات يوميًا</h2><div class="bars" id="days"></div></div>
+  <div class="grid">
+    <div class="card"><h2>أكثر الصفحات</h2><div id="pages"></div></div>
+    <div class="card"><h2>مصادر الزيارات</h2><div id="refs"></div></div>
+    <div class="card"><h2>الدول</h2><div id="countries"></div></div>
+  </div>
+  <p class="note">الأرقام من Cloudflare Web Analytics وبتتحدّث تلقائيًا كل ساعة.</p>
+</div>
+<script>
+var nf=new Intl.NumberFormat('ar-EG');
+var D=null,K='h24';
+var $=function(i){return document.getElementById(i)};
+function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function rows(el,list,fmt){
+  if(!list||!list.length){el.innerHTML='<div class="empty">لا توجد بيانات بعد</div>';return}
+  el.innerHTML=list.map(function(x){return '<div class="row"><span class="n">'+esc(fmt(x.name))+'</span><b>'+nf.format(x.views)+'</b></div>'}).join('')
+}
+function country(c){try{return new Intl.DisplayNames(['ar'],{type:'region'}).of(c)||c}catch(e){return c}}
+function render(){
+  if(!D)return;var d=D[K];
+  $('visits').textContent=nf.format(d.visits);$('views').textContent=nf.format(d.views);
+  rows($('pages'),d.pages,function(n){return n||'/'});
+  rows($('refs'),d.referrers,function(n){return n||'دخول مباشر'});
+  rows($('countries'),d.countries,function(n){return n?country(n):'غير معروف'});
+  var days=d.days||[],max=Math.max.apply(null,days.map(function(x){return x.visits}).concat([1]));
+  $('days').innerHTML=days.length?days.map(function(x){return '<div class="bar"><b>'+nf.format(x.visits)+'</b><i style="height:'+Math.round(x.visits/max*80)+'%"></i><span>'+esc(x.name.slice(5))+'</span></div>'}).join(''):'<div class="empty">لا توجد بيانات بعد</div>'
+}
+document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){
+  K=b.dataset.k;document.querySelectorAll('.tab').forEach(function(t){t.setAttribute('aria-selected',t===b)});render()}});
+fetch('stats-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  D=j;var u=new Date(j.updated);
+  $('upd').textContent='آخر تحديث: '+u.toLocaleString('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium',timeStyle:'short'});
+  render()}).catch(function(){$('upd').textContent='تعذّر تحميل الأرقام'});
+</script>
+</body>
+</html>
