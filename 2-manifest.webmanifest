@@ -1,0 +1,32 @@
+{
+  "name": "موضوعات مختارة في الكيمياء",
+  "short_name": "محاضرات الكيمياء",
+  "description": "بوابة الوصول السريع إلى محاضرات مادة موضوعات مختارة في الكيمياء — إعداد: عبدالله خميس.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/chemistry-lectures/",
+  "scope": "/chemistry-lectures/",
+  "display": "standalone",
+  "theme_color": "#1B365D",
+  "background_color": "#FDFBF7",
+  "icons": [
+    {
+      "src": "/chemistry-lectures/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/chemistry-lectures/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/chemistry-lectures/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
