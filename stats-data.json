@@ -1,87 +1,82 @@
 {
  "h24": {
-  "views": 27,
-  "visits": 27,
+  "views": 4,
+  "visits": 4,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 27,
-    "visits": 27
+    "views": 4,
+    "visits": 4
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 22,
-    "visits": 22
-   },
-   {
-    "name": "www.bing.com",
-    "views": 5,
-    "visits": 5
+    "views": 4,
+    "visits": 4
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 27,
-    "visits": 27
+    "views": 4,
+    "visits": 4
    }
   ],
   "days": [
    {
     "name": "2026-12-03",
-    "views": 26,
-    "visits": 26
+    "views": 1,
+    "visits": 1
    },
    {
     "name": "2026-12-04",
-    "views": 1,
-    "visits": 1
+    "views": 3,
+    "visits": 3
    }
   ],
   "lectures": {
    "1": {
-    "plays": 5,
+    "plays": 0,
     "dlv": 4,
     "dlv_clicks": 0,
-    "pdf": 2
+    "pdf": 0
    },
    "2": {
-    "plays": 2,
-    "dlv": 2,
+    "plays": 1,
+    "dlv": 3,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "3": {
-    "plays": 1,
-    "dlv": 1,
+    "plays": 3,
+    "dlv": 5,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "4": {
     "plays": 1,
-    "dlv": 1,
+    "dlv": 2,
     "dlv_clicks": 0,
     "pdf": 0
    }
   }
  },
  "d7": {
-  "views": 27,
-  "visits": 27,
+  "views": 29,
+  "visits": 29,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 27,
-    "visits": 27
+    "views": 29,
+    "visits": 29
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 22,
-    "visits": 22
+    "views": 24,
+    "visits": 24
    },
    {
     "name": "www.bing.com",
@@ -92,8 +87,8 @@
   "countries": [
    {
     "name": "EG",
-    "views": 27,
-    "visits": 27
+    "views": 29,
+    "visits": 29
    }
   ],
   "days": [
@@ -104,8 +99,8 @@
    },
    {
     "name": "2026-12-04",
-    "views": 1,
-    "visits": 1
+    "views": 3,
+    "visits": 3
    }
   ],
   "lectures": {
@@ -117,19 +112,19 @@
    },
    "2": {
     "plays": 2,
-    "dlv": 2,
+    "dlv": 3,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "3": {
-    "plays": 1,
-    "dlv": 1,
+    "plays": 4,
+    "dlv": 5,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "4": {
-    "plays": 1,
-    "dlv": 1,
+    "plays": 2,
+    "dlv": 2,
     "dlv_clicks": 0,
     "pdf": 0
    }
@@ -138,9 +133,9 @@
  "dl": {
   "total": {
    "1": 17,
-   "2": 9,
-   "3": 10,
-   "4": 7
+   "2": 10,
+   "3": 14,
+   "4": 8
   },
   "since": "2026-12-03T09:34:17Z",
   "hist": [
@@ -161,8 +156,17 @@
      "3": 10,
      "4": 7
     }
+   ],
+   [
+    "2026-12-04T15:50:57Z",
+    {
+     "1": 17,
+     "2": 10,
+     "3": 14,
+     "4": 8
+    }
    ]
   ]
  },
- "updated": "2026-12-04T06:57:45Z"
+ "updated": "2026-12-04T15:50:57Z"
 }
