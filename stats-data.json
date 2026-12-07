@@ -1,87 +1,82 @@
 {
  "h24": {
-  "views": 9,
-  "visits": 9,
+  "views": 5,
+  "visits": 5,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 9,
-    "visits": 9
+    "views": 5,
+    "visits": 5
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 7,
-    "visits": 7
-   },
-   {
-    "name": "www.bing.com",
-    "views": 2,
-    "visits": 2
+    "views": 5,
+    "visits": 5
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 7,
-    "visits": 7
-   },
-   {
-    "name": "US",
-    "views": 2,
-    "visits": 2
+    "views": 5,
+    "visits": 5
    }
   ],
   "days": [
    {
     "name": "2026-12-06",
-    "views": 9,
-    "visits": 9
+    "views": 4,
+    "visits": 4
+   },
+   {
+    "name": "2026-12-07",
+    "views": 1,
+    "visits": 1
    }
   ],
   "lectures": {
    "1": {
-    "plays": 3,
-    "dlv": 8,
+    "plays": 1,
+    "dlv": 4,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "2": {
-    "plays": 2,
-    "dlv": 4,
+    "plays": 1,
+    "dlv": 2,
     "dlv_clicks": 0,
     "pdf": 1
    },
    "3": {
-    "plays": 1,
-    "dlv": 3,
+    "plays": 0,
+    "dlv": 1,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "4": {
-    "plays": 1,
-    "dlv": 7,
+    "plays": 0,
+    "dlv": 3,
     "dlv_clicks": 0,
     "pdf": 0
    }
   }
  },
  "d7": {
-  "views": 53,
-  "visits": 53,
+  "views": 54,
+  "visits": 54,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 53,
-    "visits": 53
+    "views": 54,
+    "visits": 54
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 45,
-    "visits": 45
+    "views": 46,
+    "visits": 46
    },
    {
     "name": "www.bing.com",
@@ -92,8 +87,8 @@
   "countries": [
    {
     "name": "EG",
-    "views": 50,
-    "visits": 50
+    "views": 51,
+    "visits": 51
    },
    {
     "name": "US",
@@ -121,6 +116,11 @@
     "name": "2026-12-06",
     "views": 9,
     "visits": 9
+   },
+   {
+    "name": "2026-12-07",
+    "views": 1,
+    "visits": 1
    }
   ],
   "lectures": {
@@ -239,8 +239,17 @@
      "3": 17,
      "4": 18
     }
+   ],
+   [
+    "2026-12-07T15:03:45Z",
+    {
+     "1": 27,
+     "2": 14,
+     "3": 17,
+     "4": 18
+    }
    ]
   ]
  },
- "updated": "2026-12-07T03:21:13Z"
+ "updated": "2026-12-07T15:03:45Z"
 }
