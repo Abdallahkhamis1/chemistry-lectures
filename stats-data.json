@@ -26,8 +26,13 @@
   "days": [
    {
     "name": "2026-12-07",
-    "views": 2,
-    "visits": 2
+    "views": 1,
+    "visits": 1
+   },
+   {
+    "name": "2026-12-08",
+    "views": 1,
+    "visits": 1
    }
   ],
   "lectures": {
@@ -58,20 +63,20 @@
   }
  },
  "d7": {
-  "views": 55,
-  "visits": 55,
+  "views": 56,
+  "visits": 56,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 55,
-    "visits": 55
+    "views": 56,
+    "visits": 56
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 47,
-    "visits": 47
+    "views": 48,
+    "visits": 48
    },
    {
     "name": "www.bing.com",
@@ -82,8 +87,8 @@
   "countries": [
    {
     "name": "EG",
-    "views": 52,
-    "visits": 52
+    "views": 53,
+    "visits": 53
    },
    {
     "name": "US",
@@ -116,6 +121,11 @@
     "name": "2026-12-07",
     "views": 2,
     "visits": 2
+   },
+   {
+    "name": "2026-12-08",
+    "views": 1,
+    "visits": 1
    }
   ],
   "lectures": {
@@ -252,8 +262,17 @@
      "3": 17,
      "4": 18
     }
+   ],
+   [
+    "2026-12-08T16:34:12Z",
+    {
+     "1": 27,
+     "2": 14,
+     "3": 17,
+     "4": 18
+    }
    ]
   ]
  },
- "updated": "2026-12-08T04:16:55Z"
+ "updated": "2026-12-08T16:34:12Z"
 }
