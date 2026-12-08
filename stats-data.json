@@ -1,82 +1,77 @@
 {
  "h24": {
-  "views": 5,
-  "visits": 5,
+  "views": 2,
+  "visits": 2,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 5,
-    "visits": 5
+    "views": 2,
+    "visits": 2
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 5,
-    "visits": 5
+    "views": 2,
+    "visits": 2
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 5,
-    "visits": 5
+    "views": 2,
+    "visits": 2
    }
   ],
   "days": [
    {
-    "name": "2026-12-06",
-    "views": 4,
-    "visits": 4
-   },
-   {
     "name": "2026-12-07",
-    "views": 1,
-    "visits": 1
+    "views": 2,
+    "visits": 2
    }
   ],
   "lectures": {
    "1": {
-    "plays": 1,
-    "dlv": 4,
+    "plays": 0,
+    "dlv": 0,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "2": {
-    "plays": 1,
-    "dlv": 2,
+    "plays": 0,
+    "dlv": 0,
     "dlv_clicks": 0,
-    "pdf": 1
+    "pdf": 0
    },
    "3": {
     "plays": 0,
-    "dlv": 1,
+    "dlv": 0,
     "dlv_clicks": 0,
     "pdf": 0
    },
    "4": {
     "plays": 0,
-    "dlv": 3,
+    "dlv": 0,
     "dlv_clicks": 0,
     "pdf": 0
    }
   }
  },
  "d7": {
-  "views": 54,
-  "visits": 54,
+  "views": 55,
+  "visits": 55,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 54,
-    "visits": 54
+    "views": 55,
+    "visits": 55
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 46,
-    "visits": 46
+    "views": 47,
+    "visits": 47
    },
    {
     "name": "www.bing.com",
@@ -87,8 +82,8 @@
   "countries": [
    {
     "name": "EG",
-    "views": 51,
-    "visits": 51
+    "views": 52,
+    "visits": 52
    },
    {
     "name": "US",
@@ -119,8 +114,8 @@
    },
    {
     "name": "2026-12-07",
-    "views": 1,
-    "visits": 1
+    "views": 2,
+    "visits": 2
    }
   ],
   "lectures": {
@@ -248,8 +243,17 @@
      "3": 17,
      "4": 18
     }
+   ],
+   [
+    "2026-12-08T04:16:55Z",
+    {
+     "1": 27,
+     "2": 14,
+     "3": 17,
+     "4": 18
+    }
    ]
   ]
  },
- "updated": "2026-12-07T15:03:45Z"
+ "updated": "2026-12-08T04:16:55Z"
 }
