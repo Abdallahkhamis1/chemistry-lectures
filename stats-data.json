@@ -1,11 +1,35 @@
 {
  "h24": {
-  "views": 0,
-  "visits": 0,
-  "pages": [],
-  "referrers": [],
-  "countries": [],
-  "days": [],
+  "views": 1,
+  "visits": 1,
+  "pages": [
+   {
+    "name": "/chemistry-lectures/",
+    "views": 1,
+    "visits": 1
+   }
+  ],
+  "referrers": [
+   {
+    "name": "",
+    "views": 1,
+    "visits": 1
+   }
+  ],
+  "countries": [
+   {
+    "name": "EG",
+    "views": 1,
+    "visits": 1
+   }
+  ],
+  "days": [
+   {
+    "name": "2026-12-13",
+    "views": 1,
+    "visits": 1
+   }
+  ],
   "lectures": {
    "1": {
     "plays": 0,
@@ -34,45 +58,30 @@
   }
  },
  "d7": {
-  "views": 15,
-  "visits": 15,
+  "views": 9,
+  "visits": 9,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 15,
-    "visits": 15
+    "views": 9,
+    "visits": 9
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 14,
-    "visits": 14
-   },
-   {
-    "name": "www.bing.com",
-    "views": 1,
-    "visits": 1
+    "views": 9,
+    "visits": 9
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 14,
-    "visits": 14
-   },
-   {
-    "name": "US",
-    "views": 1,
-    "visits": 1
+    "views": 9,
+    "visits": 9
    }
   ],
   "days": [
-   {
-    "name": "2026-12-06",
-    "views": 7,
-    "visits": 7
-   },
    {
     "name": "2026-12-07",
     "views": 2,
@@ -97,30 +106,35 @@
     "name": "2026-12-11",
     "views": 1,
     "visits": 1
+   },
+   {
+    "name": "2026-12-13",
+    "views": 1,
+    "visits": 1
    }
   ],
   "lectures": {
    "1": {
-    "plays": 5,
-    "dlv": 12,
+    "plays": 2,
+    "dlv": 4,
     "dlv_clicks": 0,
     "pdf": 2
    },
    "2": {
-    "plays": 4,
-    "dlv": 9,
+    "plays": 2,
+    "dlv": 5,
     "dlv_clicks": 0,
-    "pdf": 3
+    "pdf": 2
    },
    "3": {
-    "plays": 3,
-    "dlv": 9,
+    "plays": 2,
+    "dlv": 6,
     "dlv_clicks": 0,
     "pdf": 1
    },
    "4": {
     "plays": 1,
-    "dlv": 9,
+    "dlv": 2,
     "dlv_clicks": 0,
     "pdf": 1
    }
@@ -133,26 +147,8 @@
    "3": 23,
    "4": 20
   },
-  "since": "2026-12-04T15:50:57Z",
+  "since": "2026-12-05T14:13:34Z",
   "hist": [
-   [
-    "2026-12-04T15:50:57Z",
-    {
-     "1": 17,
-     "2": 10,
-     "3": 14,
-     "4": 8
-    }
-   ],
-   [
-    "2026-12-04T23:09:41Z",
-    {
-     "1": 17,
-     "2": 10,
-     "3": 14,
-     "4": 8
-    }
-   ],
    [
     "2026-12-05T14:13:34Z",
     {
@@ -296,8 +292,17 @@
      "3": 23,
      "4": 20
     }
+   ],
+   [
+    "2026-12-14T04:59:00Z",
+    {
+     "1": 31,
+     "2": 19,
+     "3": 23,
+     "4": 20
+    }
    ]
   ]
  },
- "updated": "2026-12-13T13:13:41Z"
+ "updated": "2026-12-14T04:59:00Z"
 }
