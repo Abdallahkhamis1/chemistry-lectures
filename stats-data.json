@@ -34,39 +34,15 @@
   }
  },
  "d7": {
-  "views": 2,
-  "visits": 2,
-  "pages": [
-   {
-    "name": "/chemistry-lectures/",
-    "views": 2,
-    "visits": 2
-   }
-  ],
-  "referrers": [
-   {
-    "name": "",
-    "views": 2,
-    "visits": 2
-   }
-  ],
-  "countries": [
-   {
-    "name": "EG",
-    "views": 2,
-    "visits": 2
-   }
-  ],
-  "days": [
-   {
-    "name": "2026-12-18",
-    "views": 2,
-    "visits": 2
-   }
-  ],
+  "views": 0,
+  "visits": 0,
+  "pages": [],
+  "referrers": [],
+  "countries": [],
+  "days": [],
   "lectures": {
    "1": {
-    "plays": 1,
+    "plays": 0,
     "dlv": 2,
     "dlv_clicks": 0,
     "pdf": 0
@@ -98,17 +74,8 @@
    "3": 23,
    "4": 21
   },
-  "since": "2026-12-16T18:52:37Z",
+  "since": "2026-12-17T07:08:51Z",
   "hist": [
-   [
-    "2026-12-16T18:52:37Z",
-    {
-     "1": 33,
-     "2": 19,
-     "3": 23,
-     "4": 20
-    }
-   ],
    [
     "2026-12-17T07:08:51Z",
     {
@@ -264,5 +231,5 @@
    ]
   ]
  },
- "updated": "2026-12-25T17:39:28Z"
+ "updated": "2026-12-25T22:46:15Z"
 }
