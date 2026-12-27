@@ -1,39 +1,39 @@
 {
  "h24": {
-  "views": 1,
-  "visits": 1,
+  "views": 2,
+  "visits": 2,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 1,
-    "visits": 1
+    "views": 2,
+    "visits": 2
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 1,
-    "visits": 1
+    "views": 2,
+    "visits": 2
    }
   ],
   "countries": [
    {
-    "name": "US",
-    "views": 1,
-    "visits": 1
+    "name": "EG",
+    "views": 2,
+    "visits": 2
    }
   ],
   "days": [
    {
-    "name": "2026-12-26",
-    "views": 1,
-    "visits": 1
+    "name": "2026-12-27",
+    "views": 2,
+    "visits": 2
    }
   ],
   "lectures": {
    "1": {
-    "plays": 0,
-    "dlv": 0,
+    "plays": 1,
+    "dlv": 1,
     "dlv_clicks": 0,
     "pdf": 0
    },
@@ -58,23 +58,28 @@
   }
  },
  "d7": {
-  "views": 1,
-  "visits": 1,
+  "views": 3,
+  "visits": 3,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 1,
-    "visits": 1
+    "views": 3,
+    "visits": 3
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 1,
-    "visits": 1
+    "views": 3,
+    "visits": 3
    }
   ],
   "countries": [
+   {
+    "name": "EG",
+    "views": 2,
+    "visits": 2
+   },
    {
     "name": "US",
     "views": 1,
@@ -86,12 +91,17 @@
     "name": "2026-12-26",
     "views": 1,
     "visits": 1
+   },
+   {
+    "name": "2026-12-27",
+    "views": 2,
+    "visits": 2
    }
   ],
   "lectures": {
    "1": {
-    "plays": 0,
-    "dlv": 0,
+    "plays": 1,
+    "dlv": 1,
     "dlv_clicks": 0,
     "pdf": 0
    },
@@ -117,22 +127,13 @@
  },
  "dl": {
   "total": {
-   "1": 35,
+   "1": 36,
    "2": 19,
    "3": 23,
    "4": 21
   },
-  "since": "2026-12-18T05:06:14Z",
+  "since": "2026-12-18T16:45:01Z",
   "hist": [
-   [
-    "2026-12-18T05:06:14Z",
-    {
-     "1": 33,
-     "2": 19,
-     "3": 23,
-     "4": 20
-    }
-   ],
    [
     "2026-12-18T16:45:01Z",
     {
@@ -285,8 +286,17 @@
      "3": 23,
      "4": 21
     }
+   ],
+   [
+    "2026-12-27T07:03:18Z",
+    {
+     "1": 36,
+     "2": 19,
+     "3": 23,
+     "4": 21
+    }
    ]
   ]
  },
- "updated": "2026-12-26T20:47:55Z"
+ "updated": "2026-12-27T07:03:18Z"
 }
