@@ -1,26 +1,26 @@
 {
  "h24": {
-  "views": 4,
-  "visits": 4,
+  "views": 6,
+  "visits": 6,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 4,
-    "visits": 4
+    "views": 6,
+    "visits": 6
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 4,
-    "visits": 4
+    "views": 6,
+    "visits": 6
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 4,
-    "visits": 4
+    "views": 6,
+    "visits": 6
    }
   ],
   "days": [
@@ -28,12 +28,17 @@
     "name": "2026-12-28",
     "views": 4,
     "visits": 4
+   },
+   {
+    "name": "2026-12-29",
+    "views": 2,
+    "visits": 2
    }
   ],
   "lectures": {
    "1": {
-    "plays": 0,
-    "dlv": 4,
+    "plays": 1,
+    "dlv": 6,
     "dlv_clicks": 0,
     "pdf": 4
    },
@@ -58,27 +63,27 @@
   }
  },
  "d7": {
-  "views": 7,
-  "visits": 7,
+  "views": 9,
+  "visits": 9,
   "pages": [
    {
     "name": "/chemistry-lectures/",
-    "views": 7,
-    "visits": 7
+    "views": 9,
+    "visits": 9
    }
   ],
   "referrers": [
    {
     "name": "",
-    "views": 7,
-    "visits": 7
+    "views": 9,
+    "visits": 9
    }
   ],
   "countries": [
    {
     "name": "EG",
-    "views": 6,
-    "visits": 6
+    "views": 8,
+    "visits": 8
    },
    {
     "name": "US",
@@ -101,12 +106,17 @@
     "name": "2026-12-28",
     "views": 4,
     "visits": 4
+   },
+   {
+    "name": "2026-12-29",
+    "views": 2,
+    "visits": 2
    }
   ],
   "lectures": {
    "1": {
-    "plays": 1,
-    "dlv": 5,
+    "plays": 2,
+    "dlv": 7,
     "dlv_clicks": 0,
     "pdf": 4
    },
@@ -132,22 +142,13 @@
  },
  "dl": {
   "total": {
-   "1": 40,
+   "1": 42,
    "2": 20,
    "3": 24,
    "4": 22
   },
-  "since": "2026-12-20T16:04:18Z",
+  "since": "2026-12-21T14:56:50Z",
   "hist": [
-   [
-    "2026-12-20T16:04:18Z",
-    {
-     "1": 35,
-     "2": 19,
-     "3": 23,
-     "4": 20
-    }
-   ],
    [
     "2026-12-21T14:56:50Z",
     {
@@ -300,8 +301,17 @@
      "3": 24,
      "4": 22
     }
+   ],
+   [
+    "2026-12-29T17:08:51Z",
+    {
+     "1": 42,
+     "2": 20,
+     "3": 24,
+     "4": 22
+    }
    ]
   ]
  },
- "updated": "2026-12-29T08:11:34Z"
+ "updated": "2026-12-29T17:08:51Z"
 }
